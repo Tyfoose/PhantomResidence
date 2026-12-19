@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://xm3tde032do5"]
+
+[ext_resource type="Script" uid="uid://dyq12aj7s6o1h" path="res://scripts/Player.cs" id="1_4flbx"]
+
+[ext_resource type="Script" path="res://scripts/components/EndMenu.cs" id="menu"]
+[ext_resource type="Script" path="res://scripts/components/Inventory.cs" id="bag"]
+[ext_resource type="Script" path="res://scripts/components/Combat.cs" id="combat"]
+[ext_resource type="Script" path="res://scripts/components/Interaction.cs" id="use"]
+[ext_resource type="PackedScene" path="res://scenes/ReadableWindow.tscn" id="read"]
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.14,0.18,0.23,1)
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="Slide"]
+size = Vector3(0.07,0.075,0.28)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Grip"]
+size = Vector3(0.06,0.16,0.075)
+material = SubResource("Steel")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1vivr"]
+radius = 0.037597656
+height = 1.3516235
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vivr"]
+radius = 0.19580078
+height = 1.3400879
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=4254125]
+script = ExtResource("1_4flbx")
+metadata/_custom_type_script = "uid://dyq12aj7s6o1h"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=975216192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013514757, 0.68663156, 0.03594348)
+mesh = SubResource("CapsuleMesh_1vivr")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=548492905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.387379, 0)
+current = true
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=899960711]
+target_position = Vector3(0, 0, -2)
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1406039146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6844686, 0)
+shape = SubResource("CapsuleShape3D_1vivr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1532591135]
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("bag")
+
+[node name="Combat" type="Node" parent="."]
+script = ExtResource("combat")
+
+[node name="ReadableWindow" parent="." instance=ExtResource("read")]
+layer = 3
+
+[node name="Interaction" type="Node" parent="."]
+script = ExtResource("use")
+
+[node name="Shot" type="RayCast3D" parent="Camera3D"]
+target_position = Vector3(0,0,-28)
+collision_mask = 7
+
+[node name="Pistol" type="MeshInstance3D" parent="Camera3D"]
+position = Vector3(0.21,-0.17,-0.46)
+rotation = Vector3(0,0.16,0)
+mesh = SubResource("Slide")
+
+[node name="Grip" type="MeshInstance3D" parent="Camera3D/Pistol"]
+position = Vector3(0,-0.1,0.09)
+mesh = SubResource("Grip")
+
+[node name="LabelItemsNumber" type="Label" parent="CanvasLayer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 18
+offset_right = 818
+offset_top = 14
+offset_bottom = 50
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 0
+vertical_alignment = 1
+text = ""
+
+[node name="CameraLabel" type="Label" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -400
+offset_right = 400
+offset_top = -62
+offset_bottom = -26
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 1
+vertical_alignment = 1
+text = ""
+
+[node name="Dot" type="Label" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -400
+offset_right = 400
+offset_top = -18
+offset_bottom = 18
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "+"
+
+[node name="Help" type="Label" parent="CanvasLayer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 18
+offset_right = 818
+offset_top = -42
+offset_bottom = -6
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 0
+vertical_alignment = 1
+text = "WASD   Ходьба     E   Действие     ЛКМ   Удар     ПКМ   Выстрел"
+
+[node name="Result" type="Label" parent="CanvasLayer"]
+process_mode = 3
+script = ExtResource("menu")
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -400
+offset_right = 400
+offset_top = -90
+offset_bottom = -54
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+text = ""
+visible = false
+[node name="Lamp" type="OmniLight3D" parent="Camera3D"]
+light_color = Color(1,0.89,0.76,1)
+light_energy = 0.75
+omni_range = 3.2

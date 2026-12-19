@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://cwieblvhhgyc3"]
+
+[ext_resource type="PackedScene" uid="uid://xm3tde032do5" path="res://scenes/player.tscn" id="1_1kc1q"]
+[ext_resource type="PackedScene" uid="uid://dcsq5meq6fplu" path="res://resources/apartment_baked/apartment__baked.glb" id="1_ulcgi"]
+[ext_resource type="PackedScene" uid="uid://bk2ogo5xb7kla" path="res://scenes/Door.tscn" id="3_4msxo"]
+[ext_resource type="PackedScene" uid="uid://j6rjbh68rupx" path="res://scenes/Furniture.tscn" id="4_5fb3c"]
+[ext_resource type="PackedScene" uid="uid://3py41yo5r2kj" path="res://scenes/Note.tscn" id="5_gjmho"]
+[ext_resource type="PackedScene" uid="uid://btn350dcbvidj" path="res://scenes/Book.tscn" id="6_t7and"]
+
+[ext_resource type="PackedScene" path="res://scenes/GhostEnemy.tscn" id="GhostEnemy"]
+[ext_resource type="PackedScene" path="res://scenes/KeyItem.tscn" id="KeyItem"]
+[ext_resource type="PackedScene" path="res://scenes/Ammo.tscn" id="Ammo"]
+[ext_resource type="PackedScene" path="res://scenes/Diary.tscn" id="Diary"]
+
+[node name="Node3D" type="Node3D" unique_id=743209400]
+
+[node name="CharacterBody3D" parent="." unique_id=4254125 instance=ExtResource("1_1kc1q")]
+
+[node name="Apartment" type="Node3D" parent="." unique_id=231299832]
+
+[node name="Sketchfab_Scene" parent="Apartment" unique_id=1365537174 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.708248, -0.073009014, -1.6258364)
+
+[node name="Sketchfab_Scene2" parent="Apartment" unique_id=991430406 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.1960726, -0.073009014, 8.514925)
+
+[node name="Door" parent="Apartment" unique_id=1234180736 instance=ExtResource("3_4msxo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.467635, -0.07186, 3.439405)
+
+[node name="Door2" parent="Apartment" unique_id=1925159137 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.620546, -0.06628, 5.0956354)
+
+[node name="Door3" parent="Apartment" unique_id=1035501430 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.0202302, 0, 1, 0, -4.371139e-08, 5.299616, -0.08362535, 1.8285012)
+
+[node name="Furniture" parent="." unique_id=2125033486 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-0.9997941, 0, 0.020291924, 0, 1, 0, -0.020291924, 0, -0.9997941, -0.572525, 0.026057005, 1.7205043)
+
+[node name="Furniture2" parent="." unique_id=1499377328 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2076325, -0.012, -1.6509955)
+scale = Vector3(0.6,0.6,0.6)
+
+[node name="Moonlight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-54, -32, 0)
+light_color = Color(0.73,0.84,1,1)
+light_energy = 0.62
+
+[node name="Ghost" parent="." node_paths=PackedStringArray("Points") instance=ExtResource("GhostEnemy")]
+position = Vector3(11,-0.073,8)
+Points = Array[NodePath]([NodePath("../Point0"),NodePath("../Point1"),NodePath("../Point2"),NodePath("../Point3"),NodePath("../Point4")])
+
+[node name="Point0" type="Marker2D" parent="."]
+position = Vector2(0,-1)
+
+[node name="Point1" type="Marker2D" parent="."]
+position = Vector2(9,1)
+
+[node name="Point2" type="Marker2D" parent="."]
+position = Vector2(11,8)
+
+[node name="Point3" type="Marker2D" parent="."]
+position = Vector2(3,6)
+
+[node name="Point4" type="Marker2D" parent="."]
+position = Vector2(6.5,4)
+
+[node name="KeyItem1" parent="." instance=ExtResource("KeyItem")]
+position = Vector3(0,-0.04,-1.2)
+
+[node name="KeyItem2" parent="." instance=ExtResource("KeyItem")]
+position = Vector3(2.65,0.755,0)
+KeyId = "journal"
+
+[node name="Diary1" parent="." instance=ExtResource("Diary")]
+position = Vector3(4.7,0.905,0)
+
+[node name="Ammo1" parent="." instance=ExtResource("Ammo")]
+position = Vector3(-1,0.005,-1.3)
+
+[node name="Ammo2" parent="." instance=ExtResource("Ammo")]
+position = Vector3(8.5,0.005,5.8)
+
+[node name="Ammo3" parent="." instance=ExtResource("Ammo")]
+position = Vector3(3,0.005,7)
+
+[node name="Book1" parent="." instance=ExtResource("6_t7and")]
+position = Vector3(9,0.905,7)
+_readableText = "План дома. Квартиры соединены узким переходом. Центральную дверь запирали каждую ночь."
+
+[node name="Book2" parent="." instance=ExtResource("6_t7and")]
+position = Vector3(11,0.905,7)
+_readableText = "Полевой журнал. Силуэт проступает даже сквозь бетон. Выстрел лишь замедляет его."
+
+[node name="Book3" parent="." instance=ExtResource("6_t7and")]
+position = Vector3(3.85,0.905,0)
+_readableText = "Архив жильцов. Восемь листов вырваны из журнала. Собери их, пока дом не забыл нас."
+
+[node name="Furniture3" parent="." instance=ExtResource("4_5fb3c")]
+position = Vector3(10,-0.012,-1.35)
+scale = Vector3(0.6,0.6,0.6)
+
+[node name="Furniture4" parent="." instance=ExtResource("4_5fb3c")]
+position = Vector3(3,-0.013,8.35)
+scale = Vector3(0.6,0.6,0.6)
+
+[node name="Furniture5" parent="." instance=ExtResource("4_5fb3c")]
+position = Vector3(13,-0.013,5.25)
+scale = Vector3(0.6,0.6,0.6)
+
+[node name="Note1" parent="." instance=ExtResource("5_gjmho")]
+position = Vector3(1.9,0.9,0)
+ReadableText = "Лист 1   /   8\n\nНа полу у входа остался золотой ключ. Он открывает дверь в переходе."
+
+[node name="Note2" parent="." instance=ExtResource("5_gjmho")]
+position = Vector3(-2,-0.05,0)
+ReadableText = "Лист 2   /   8\n\nВторой ключ ищи на длинном столе. Красный дневник всё объяснит."
+
+[node name="Note3" parent="." instance=ExtResource("5_gjmho")]
+position = Vector3(6.4,-0.05,-1.25)
+ReadableText = "Лист 3   /   8\n\nЗа дверью слышны шаги. Я закрыл её, но шаги стали ближе."
+
+[node name="Note4" parent="." instance=ExtResource("5_gjmho")]
+position = Vector3(10,-0.05,1.8)
+ReadableText = "Лист 4   /   8\n\nОно прошло сквозь стену. Стоило свернуть за угол, и оно потеряло меня."
+
+[node name="Note5" parent="." instance=ExtResource("5_gjmho")]
+position = Vector3(11.3,-0.05,4.6)
+ReadableText = "Лист 5   /   8\n\nЕсли спрятаться, оно принимается за шкафы. Дерево трещит совсем рядом."
+
+[node name="Note6" parent="." instance=ExtResource("5_gjmho")]
+position = Vector3(8.65,0.899,7)
+ReadableText = "Лист 6   /   8\n\nВ зеркале напротив стола я увидел пустую комнату. А за спиной кто-то дышал."
+
+[node name="Note7" parent="." instance=ExtResource("5_gjmho")]
+position = Vector3(5,-0.05,5.3)
+ReadableText = "Лист 7   /   8\n\nЯ оставил патроны у дальней стены. Стреляй только когда проход свободен."
+
+[node name="Note8" parent="." instance=ExtResource("5_gjmho")]
+position = Vector3(1.6,-0.05,6.6)
+ReadableText = "Лист 8   /   8\n\nМы разделили историю на восемь листов. Когда они снова окажутся вместе, дом нас отпустит."
+
+[node name="InteractionBody" parent="Apartment/Door/DoorHinge" index="1"]
+KeyId = "door"
+
+[editable path="Apartment/Door"]

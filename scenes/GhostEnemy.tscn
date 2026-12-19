@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/GhostEnemy.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/components/MoveComponent.cs" id="2"]
+[ext_resource type="Script" path="res://scripts/components/VisibilityComponent.cs" id="3"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.32
+height = 1.85
+
+[sub_resource type="SphereShape3D" id="Zone"]
+resource_local_to_scene = true
+radius = 4.5
+
+[sub_resource type="SphereShape3D" id="Probe"]
+radius = 0.012
+
+[sub_resource type="StandardMaterial3D" id="Mist"]
+no_depth_test = true
+shading_mode = 0
+transparency = 1
+albedo_color = Color(0.42, 0.91, 0.95, 0.68)
+
+[sub_resource type="StandardMaterial3D" id="Void"]
+no_depth_test = true
+shading_mode = 0
+transparency = 1
+render_priority = 2
+albedo_color = Color(0.015, 0.04, 0.09, 1)
+
+[sub_resource type="SphereMesh" id="Head"]
+material = SubResource("Mist")
+radius = 0.24
+height = 0.58
+
+[sub_resource type="CylinderMesh" id="Cloak"]
+material = SubResource("Mist")
+top_radius = 0.23
+bottom_radius = 0.44
+height = 1.16
+
+[sub_resource type="SphereMesh" id="Eye"]
+material = SubResource("Void")
+radius = 0.038
+height = 0.17
+
+[node name="GhostEnemy" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.95, 0)
+shape = SubResource("Body")
+
+[node name="Spirit" type="Node3D" parent="."]
+
+[node name="Hood" type="MeshInstance3D" parent="Spirit"]
+position = Vector3(0,1.56,0)
+ignore_occlusion_culling = true
+cast_shadow = 0
+mesh = SubResource("Head")
+
+[node name="Gown" type="MeshInstance3D" parent="Spirit"]
+position = Vector3(0,0.82,0)
+ignore_occlusion_culling = true
+cast_shadow = 0
+mesh = SubResource("Cloak")
+
+[node name="Left" type="MeshInstance3D" parent="Spirit"]
+position = Vector3(-0.085,1.56,-0.22)
+ignore_occlusion_culling = true
+cast_shadow = 0
+mesh = SubResource("Eye")
+
+[node name="Right" type="MeshInstance3D" parent="Spirit"]
+position = Vector3(0.085,1.56,-0.22)
+ignore_occlusion_culling = true
+cast_shadow = 0
+mesh = SubResource("Eye")
+
+[node name="MoveComponent" type="Node" parent="."]
+script = ExtResource("2")
+Speed = 0.72
+StopDistance = 0.12
+
+[node name="VisibilityComponent" type="Area3D" parent="."]
+position = Vector3(0, 1.1, 0)
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent"]
+shape = SubResource("Zone")
+
+[node name="Sight" type="ShapeCast3D" parent="VisibilityComponent"]
+enabled = false
+shape = SubResource("Probe")
+collision_mask = 3
+max_results = 1

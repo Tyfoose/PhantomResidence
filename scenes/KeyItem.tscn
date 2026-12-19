@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/KeyItem.cs" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+shading_mode = 0
+albedo_color = Color(1,0.68,0.12,1)
+
+[sub_resource type="BoxShape3D" id="Box"]
+size = Vector3(0.39,0.14,0.21)
+
+[sub_resource type="BoxMesh" id="Bar"]
+material = SubResource("Gold")
+size = Vector3(0.29,0.045,0.045)
+
+[sub_resource type="TorusMesh" id="Tip"]
+material = SubResource("Gold")
+inner_radius = 0.045
+outer_radius = 0.085
+
+[node name="KeyItem" type="StaticBody3D"]
+collision_layer = 2
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Box")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("Bar")
+
+[node name="Tip" type="MeshInstance3D" parent="."]
+position = Vector3(-0.13,0,0)
+mesh = SubResource("Tip")
+
+[node name="Tag" type="Label3D" parent="."]
+position = Vector3(0,0.17,0)
+billboard = 1
+font_size = 26
+text = "КЛЮЧ"

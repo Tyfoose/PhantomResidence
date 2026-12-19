@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://3py41yo5r2kj"]
+
+[ext_resource type="Script" uid="uid://bu3ktyx223ivv" path="res://scripts/objects/Note.cs" id="1_ku001"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4sd47"]
+size = Vector3(0.35, 0.04, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tqwf5"]
+albedo_color = Color(1, 0.99607843, 0.7137255, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ku001"]
+material = SubResource("StandardMaterial3D_tqwf5")
+size = Vector3(0.35, 0.04, 0.25)
+
+[node name="Note" type="StaticBody3D" unique_id=111117668]
+collision_layer = 2
+script = ExtResource("1_ku001")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1991064410]
+shape = SubResource("BoxShape3D_4sd47")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1060769357]
+mesh = SubResource("BoxMesh_ku001")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=947726914]
+position = Vector3(0,0.12,0)
+billboard = 1
+font_size = 24
+text = "ЗАПИСКА"

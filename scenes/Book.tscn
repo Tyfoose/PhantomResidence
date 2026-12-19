@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://btn350dcbvidj"]
+
+[ext_resource type="Script" uid="uid://d3o28pr6rt0pj" path="res://scripts/objects/Book.cs" id="1_pu0g8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xc7i7"]
+albedo_color = Color(0.36779025, 0.20501533, 0.013342326, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tgsnh"]
+material = SubResource("StandardMaterial3D_xc7i7")
+size = Vector3(0.3, 0.05, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tgsnh"]
+size = Vector3(0.3, 0.05, 0.4)
+
+[node name="Book" type="StaticBody3D" unique_id=1172833251]
+collision_layer = 2
+script = ExtResource("1_pu0g8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1365023084]
+mesh = SubResource("BoxMesh_tgsnh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1639666874]
+shape = SubResource("BoxShape3D_tgsnh")
